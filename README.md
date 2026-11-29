@@ -130,7 +130,7 @@ Expected: `48 passed` (42 test cases, 6 extra runs from parametrized TC-03 / TC-
 | Video only for failed tests | `pytest --video retain-on-failure` |
 | Video | `pytest --video on` |
 | No video | `pytest --video off` |
-| Show browser Save HTML report and Video | `pytest --headed --html=reports/report.html --self-contained-html --video` |
+| Show browser Save HTML report and Video | `pytest --headed --html=reports/report.html --self-contained-html --video on` |
 
 Env vars:
 
