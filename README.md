@@ -7,6 +7,7 @@ UI tests for https://demo.playwright.dev/todomvc/#/ using Python, Pytest, Playwr
 - Chromium, Firefox, WebKit
 - Headless by default, `--headed` to see the browser
 - HTML report + screenshot when a test fails
+- Video of every test, recorded with Playwright `page.screencast`
 - GitHub Actions runs all 3 browsers
 
 ---
@@ -30,7 +31,7 @@ todomvc-automate/
 │   ├── test_persistence.py
 │   └── test_negative.py
 ├── utils/test_data.py            # test data
-├── conftest.py                   # fixtures + screenshot on failure
+├── conftest.py                   # fixtures + screenshot on failure + video
 ├── pytest.ini                    # markers
 ├── requirements.txt
 └── TEST_CASES.md
@@ -40,7 +41,7 @@ todomvc-automate/
 |---|---|
 | `tests/` | test steps and checks |
 | `pages/` | locators and actions – UI changes are fixed here only |
-| `conftest.py` | open / close browser, screenshot |
+| `conftest.py` | open / close browser, screenshot, video (`page.screencast`) |
 | `config/`, `utils/` | settings and test data |
 
 Notes:
@@ -126,6 +127,10 @@ Expected: `48 passed` (42 test cases, 6 extra runs from parametrized TC-03 / TC-
 | One file | `pytest tests/test_filters.py` |
 | One test | `pytest -k test_tc15` |
 | HTML report | `pytest --html=reports/report.html --self-contained-html` |
+| Video only for failed tests | `pytest --video retain-on-failure` |
+| Video | `pytest --video on` |
+| No video | `pytest --video off` |
+| Show browser Save HTML report and Video | `pytest --headed --html=reports/report.html --self-contained-html --video` |
 
 Env vars:
 
@@ -136,6 +141,7 @@ Env vars:
 | `HEADED` | `false` |
 | `SLOW_MO` | `0` |
 | `DEFAULT_TIMEOUT_MS` | `10000` |
+| `VIDEO` | `on` (`on` / `retain-on-failure` / `off`) |
 
 ```powershell
 $env:HEADED="true"; pytest      # PowerShell
@@ -150,12 +156,13 @@ HEADED=true pytest              # macOS / Linux / Git Bash
 
 - `reports/report.html`
 - `reports/screenshots/<test-name>.png` (also inside the HTML report)
+- `reports/videos/<test-name>.webm` – recorded with `page.screencast`, with clicks and typing highlighted (also playable inside the HTML report)
 
 ---
 
 ## 5. CI
 
-`.github/workflows/tests.yml` runs on push / pull request / manual run, on chromium, firefox and webkit. Report and screenshots are uploaded as artifacts.
+`.github/workflows/tests.yml` runs on push / pull request / manual run, on chromium, firefox and webkit. Report, screenshots and videos are uploaded as artifacts.
 
 ---
 
