@@ -1,6 +1,6 @@
-# Automation Test Cases – TodoMVC (React)
+# Automation Test Cases – TodoMVC
 
-Target: https://todomvc.com/examples/react/dist/
+Target: https://demo.playwright.dev/todomvc/#/
 Every test starts with a **fresh browser context** (empty list), so tests are independent and can run in any order.
 
 | ID | Feature | Scenario | Steps | Expected Result | Priority | Marker | Test function |
@@ -32,13 +32,17 @@ Every test starts with a **fresh browser context** (empty list), so tests are in
 | TC-25 | Counter | Singular / plural | 1 → 2 → 0 active | "1 item", "2 items", "0 items" | Low | | `test_tc25_counter_singular_and_plural` |
 | TC-26 | Clear | Clear completed | 4 todos, 2 completed → Clear completed | Only active remain | High | smoke | `test_tc26_clear_completed_removes_only_completed` |
 | TC-27 | Clear | Clear when all completed | Toggle all → Clear completed | List empty, footer hidden | Medium | | `test_tc27_clear_completed_when_all_completed` |
+| TC-28 | Edit | Cancel edit with Escape | Double-click → type → Escape | Old text kept | Medium | | `test_tc28_escape_cancels_edit` |
+| TC-29 | Edit | Save edit on blur | Double-click → type → click outside | New text saved | Medium | | `test_tc29_blur_saves_edit` |
+| TC-30 | Edit | Controls hidden while editing | Double-click a todo | Checkbox and label of that todo hidden | Low | | `test_tc30_other_controls_hidden_while_editing` |
+| TC-31 | Clear | Clear button visibility | Add 2 todos → complete 1 | Hidden when nothing completed, visible after | Medium | | `test_tc31_clear_completed_hidden_when_nothing_completed` |
+| TC-32 | Persistence | Data kept after reload | Add 2, complete 1 → reload | Same todos and states after reload (localStorage) | High | smoke | `test_tc32_data_persists_after_reload` |
 
-Total: 27 test cases → 31 test runs (TC-03 and TC-05 are parametrized).
+Total: 32 test cases → 36 test runs (TC-03 and TC-05 are parametrized).
 
 ## Not automated (and why)
 
 | Scenario | Reason |
 |---|---|
-| Data persists after page reload | Some TodoMVC versions save to localStorage and some keep data in memory only. Confirm the expected behaviour of this React version first, then add the test. |
-| Press Escape / click outside to cancel edit | Behaviour differs between TodoMVC implementations; confirm the expected behaviour first. |
-| Visual / responsive layout | Better covered by visual-regression tools (e.g. Playwright screenshots comparison) as a next step. |
+| Visual / responsive layout | Better covered by visual-regression tools (e.g. Playwright screenshot comparison) as a next step. |
+| Browser Back / Forward between filters | Low risk for this app; can be added later if needed. |

@@ -89,4 +89,4 @@ def pytest_runtest_makereport(item, call):
 
 @pytest.hookimpl(optionalhook=True)
 def pytest_html_report_title(report):
-    report.title = "TodoMVC (React) – Automation Test Report"
+    report.title = "TodoMVC (demo.playwright.dev) – Automation Test Report"

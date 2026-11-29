@@ -39,3 +39,12 @@ def test_tc27_clear_completed_when_all_completed(todo_page):
 
     todo_page.expect_todos([])
     expect(todo_page.footer).to_be_hidden()
+
+
+def test_tc31_clear_completed_hidden_when_nothing_completed(todo_page):
+    """TC-31: 'Clear completed' button is hidden until at least one todo is completed."""
+    todo_page.add_todos(["A", "B"])
+    expect(todo_page.clear_completed_button).to_be_hidden()
+
+    todo_page.complete(0)
+    expect(todo_page.clear_completed_button).to_be_visible()

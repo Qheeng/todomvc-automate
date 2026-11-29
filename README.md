@@ -1,8 +1,8 @@
-# TodoMVC (React) – UI Automation with Playwright + Pytest
+# TodoMVC – UI Automation with Playwright + Pytest
 
-Automated UI tests for **https://todomvc.com/examples/react/dist/** written in **Python + Pytest + Playwright**, using the **Page Object Model**.
+Automated UI tests for **https://demo.playwright.dev/todomvc/#/** written in **Python + Pytest + Playwright**, using the **Page Object Model**.
 
-- 27 test cases / 31 test runs – see [TEST_CASES.md](TEST_CASES.md)
+- 32 test cases / 36 test runs – see [TEST_CASES.md](TEST_CASES.md)
 - Runs on **Chromium, Firefox and WebKit (Safari engine)**
 - **Headless** (no window) by default, or **headed** (show the browser) with one flag
 - HTML report with a **screenshot attached for every failed test**
@@ -26,6 +26,7 @@ todomvc-playwright-pytest/
 │   ├── test_edit_todo.py
 │   ├── test_delete_todo.py
 │   ├── test_filters.py
+│   ├── test_persistence.py
 │   └── test_counter_and_clear.py
 ├── utils/
 │   └── test_data.py              # test data in one place
@@ -108,7 +109,7 @@ python -m playwright install
 ```bash
 pytest
 ```
-You should see `31 passed`.
+You should see `36 passed`.
 
 > ⚠️ Please do **not** install the `pytest-playwright` plugin in the same environment. This project has its own browser fixtures, and that plugin uses the same option names (`--headed`, `--slowmo`), so pytest will report an option conflict.
 
@@ -131,7 +132,7 @@ Options can also be set with **environment variables** (useful in CI):
 
 | Variable | Default | Example |
 |---|---|---|
-| `BASE_URL` | `https://todomvc.com/examples/react/dist/` | another TodoMVC example |
+| `BASE_URL` | `https://demo.playwright.dev/todomvc/#/` | `https://todomvc.com/examples/react/dist/` |
 | `BROWSER` | `chromium` | `firefox`, `webkit` |
 | `HEADED` | `false` | `true` |
 | `SLOW_MO` | `0` | `300` |

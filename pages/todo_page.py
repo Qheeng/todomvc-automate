@@ -83,6 +83,16 @@ class TodoPage(BasePage):
         edit_input.fill(new_text)
         edit_input.press("Enter")
 
+    def cancel_edit(self, index: int, new_text: str) -> None:
+        edit_input = self.start_editing(index)
+        edit_input.fill(new_text)
+        edit_input.press("Escape")
+
+    def edit_and_blur(self, index: int, new_text: str) -> None:
+        edit_input = self.start_editing(index)
+        edit_input.fill(new_text)
+        edit_input.blur()
+
     def filter_by(self, name: str) -> None:
         """name: 'All' | 'Active' | 'Completed'"""
         self.page.get_by_role("link", name=name, exact=True).click()
@@ -99,7 +109,6 @@ class TodoPage(BasePage):
 
     def expect_items_left(self, count: int) -> None:
         word = "item" if count == 1 else "items"
-        # React example shows "1 item left!", other examples "1 item left" -> regex supports both
         expect(self.todo_count).to_have_text(re.compile(rf"^\s*{count} {word} left"))
 
     def expect_completed(self, index: int) -> None:

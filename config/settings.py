@@ -1,7 +1,7 @@
 """Central configuration. Every value can be overridden with an environment variable."""
 import os
 
-BASE_URL = os.getenv("BASE_URL", "https://todomvc.com/examples/react/dist/")
+BASE_URL = os.getenv("BASE_URL", "https://demo.playwright.dev/todomvc/#/")
 
 # Browser settings (can also be set with command-line options, see conftest.py)
 BROWSER = os.getenv("BROWSER", "chromium")  # chromium | firefox | webkit
