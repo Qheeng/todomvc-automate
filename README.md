@@ -61,7 +61,7 @@ git --version
 
 **1) Clone**
 ```bash
-git clone <this-repo-url>
+git clone <https://github.com/Qheeng/todomvc-automate>
 cd todomvc-automate
 ```
 
