@@ -1,9 +1,3 @@
-"""Shared pytest fixtures and hooks.
-
-Fixture lifecycle:
-  playwright (session) -> browser (session) -> context (per test) -> page (per test)
-A new browser context for every test = clean cookies/storage = independent tests.
-"""
 import base64
 import re
 from pathlib import Path
@@ -19,11 +13,11 @@ def pytest_addoption(parser):
     group = parser.getgroup("browser")
     group.addoption("--browser-name", default=settings.BROWSER,
                     choices=["chromium", "firefox", "webkit"],
-                    help="Browser engine to run tests on (default: chromium)")
+                    help="chromium | firefox | webkit")
     group.addoption("--headed", action="store_true", default=settings.HEADED,
-                    help="Show the browser window while running (default: headless)")
+                    help="show the browser window")
     group.addoption("--slowmo", type=int, default=settings.SLOW_MO,
-                    help="Slow down each action by N milliseconds")
+                    help="delay between actions (ms)")
 
 
 @pytest.fixture(scope="session")
@@ -60,11 +54,10 @@ def page(context) -> Page:
 
 @pytest.fixture
 def todo_page(page) -> TodoPage:
-    """TodoMVC page already opened and ready to use."""
     return TodoPage(page).open()
 
 
-# ---------- screenshot on failure (+ attach to pytest-html report if installed) ----------
+# screenshot on failure
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
     outcome = yield

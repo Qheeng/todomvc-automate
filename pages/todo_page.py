@@ -7,13 +7,6 @@ from pages.base_page import BasePage
 
 
 class TodoPage(BasePage):
-    """Page Object for TodoMVC.
-
-    Locators use the standard TodoMVC class names (.todo-list, .toggle, .destroy ...),
-    which are shared by every TodoMVC implementation, so the same page object
-    also works for other framework examples (Vue, Angular, ...).
-    """
-
     def __init__(self, page: Page):
         super().__init__(page)
         self.new_todo_input = page.get_by_placeholder("What needs to be done?")
@@ -55,8 +48,7 @@ class TodoPage(BasePage):
         self._set_done(index, False)
 
     def _set_done(self, index: int, done: bool) -> None:
-        # click() instead of check(): with the 'Active'/'Completed' filter the item
-        # disappears right after the click, so check() could not verify it and would fail.
+        # use click(), check() fails when the item is hidden by a filter
         toggle = self.item(index).locator(".toggle")
         if toggle.is_checked() != done:
             toggle.click()
@@ -66,11 +58,10 @@ class TodoPage(BasePage):
 
     def delete(self, index: int) -> None:
         item = self.item(index)
-        item.hover()  # the delete (x) button only shows on hover
+        item.hover()  # (x) shows on hover only
         item.locator(".destroy").click()
 
     def start_editing(self, index: int) -> Locator:
-        """Double-click a todo and return its edit input."""
         item = self.item(index)
         item.locator("label").dblclick()
         edit_input = item.locator("input:not(.toggle)")
@@ -94,7 +85,6 @@ class TodoPage(BasePage):
         edit_input.blur()
 
     def filter_by(self, name: str) -> None:
-        """name: 'All' | 'Active' | 'Completed'"""
         self.page.get_by_role("link", name=name, exact=True).click()
 
     def clear_completed(self) -> None:

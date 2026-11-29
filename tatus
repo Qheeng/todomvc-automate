@@ -1,0 +1,311 @@
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pytest.ini', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_add_todo.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_counter_and_clear.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_edit_todo.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_filters.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_persistence.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'utils/test_data.py', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/README.md b/README.md[m
+[1mindex cce7ac8..69f379c 100644[m
+[1m--- a/README.md[m
+[1m+++ b/README.md[m
+[36m@@ -1,86 +1,90 @@[m
+[31m-# TodoMVC – UI Automation with Playwright + Pytest[m
+[32m+[m[32m# TodoMVC – UI Automation (Playwright + Pytest)[m
+ [m
+[31m-Automated UI tests for **https://demo.playwright.dev/todomvc/#/** written in **Python + Pytest + Playwright**, using the **Page Object Model**.[m
+[32m+[m[32mUI tests for https://demo.playwright.dev/todomvc/#/ using Python, Pytest, Playwright and Page Object Model.[m
+ [m
+[31m-- 32 test cases / 36 test runs – see [TEST_CASES.md](TEST_CASES.md)[m
+[31m-- Runs on **Chromium, Firefox and WebKit (Safari engine)**[m
+[31m-- **Headless** (no window) by default, or **headed** (show the browser) with one flag[m
+[31m-- HTML report with a **screenshot attached for every failed test**[m
+[31m-- GitHub Actions CI runs all 3 browsers on every push[m
+[32m+[m[32m- 42 test cases / 48 test runs – see [TEST_CASES.md](TEST_CASES.md)[m
+[32m+[m[32m  - The extra 6 runs come from parametrized tests: TC-03 runs 2 times (+1), TC-05 runs 5 times (+4), TC-34 runs 2 times (+1)[m
+[32m+[m[32m- Chromium, Firefox, WebKit[m
+[32m+[m[32m- Headless by default, `--headed` to see the browser[m
+[32m+[m[32m- HTML report + screenshot when a test fails[m
+[32m+[m[32m- GitHub Actions runs all 3 browsers[m
+ [m
+ ---[m
+ [m
+ ## 1. Project structure[m
+ [m
+ ```[m
+[31m-todomvc-playwright-pytest/[m
+[31m-├── .github/workflows/tests.yml   # CI: run tests on chromium / firefox / webkit[m
+[31m-├── config/[m
+[31m-│   └── settings.py               # URL, browser, timeout... (overridable by env vars)[m
+[32m+[m[32mtodomvc-automate/[m
+[32m+[m[32m├── .github/workflows/tests.yml   # CI[m
+[32m+[m[32m├── config/settings.py            # URL, browser, timeout (env vars)[m
+ ├── pages/[m
+[31m-│   ├── base_page.py              # common page actions[m
+[31m-│   └── todo_page.py              # TodoMVC page object: locators + actions + assertions[m
+[32m+[m[32m│   ├── base_page.py[m
+[32m+[m[32m│   └── todo_page.py              # locators, actions, assertions[m
+ ├── tests/[m
+ │   ├── test_add_todo.py[m
+ │   ├── test_complete_todo.py[m
+ │   ├── test_edit_todo.py[m
+ │   ├── test_delete_todo.py[m
+ │   ├── test_filters.py[m
+[32m+[m[32m│   ├── test_counter_and_clear.py[m
+ │   ├── test_persistence.py[m
+[31m-│   └── test_counter_and_clear.py[m
+[31m-├── utils/[m
+[31m-│   └── test_data.py              # test data in one place[m
+[31m-├── conftest.py                   # fixtures (browser, page, todo_page) + screenshot on failure[m
+[31m-├── pytest.ini                    # pytest settings and markers[m
+[32m+[m[32m│   └── test_negative.py[m
+[32m+[m[32m├── utils/test_data.py            # test data[m
+[32m+[m[32m├── conftest.py                   # fixtures + screenshot on failure[m
+[32m+[m[32m├── pytest.ini                    # markers[m
+ ├── requirements.txt[m
+[31m-└── TEST_CASES.md                 # test case design[m
+[32m+[m[32m└── TEST_CASES.md[m
+ ```[m
+ [m
+[31m-### Why this structure?[m
+[31m-[m
+[31m-| Layer | Responsibility | Benefit |[m
+[31m-|---|---|---|[m
+[31m-| `tests/` | *What* to test (scenario + assertion) | Short, readable tests |[m
+[31m-| `pages/` | *How* to interact with the page (locators, actions) | If the UI changes, fix it in **one place** |[m
+[31m-| `conftest.py` | Browser setup / teardown, screenshots | No duplicated setup code in tests |[m
+[31m-| `config/`, `utils/` | Settings and test data | Change URL / browser / data without touching tests |[m
+[32m+[m[32m| Folder | What it does |[m
+[32m+[m[32m|---|---|[m
+[32m+[m[32m| `tests/` | test steps and checks |[m
+[32m+[m[32m| `pages/` | locators and actions – UI changes are fixed here only |[m
+[32m+[m[32m| `conftest.py` | open / close browser, screenshot |[m
+[32m+[m[32m| `config/`, `utils/` | settings and test data |[m
+ [m
+[31m-Other design decisions:[m
+[31m-- **Fresh browser context per test** → every test starts with an empty list, so tests are independent and can run in any order.[m
+[31m-- **Browser is launched once per session** → fast.[m
+[31m-- **Playwright auto-waiting + `expect()`** → no `sleep()`, which reduces flaky tests.[m
+[31m-- **Standard TodoMVC class names** as locators → stable, and the same page object works with other TodoMVC examples.[m
+[32m+[m[32mNotes:[m
+[32m+[m[32m- New browser context per test, so every test starts with an empty list and can run alone.[m
+[32m+[m[32m- Browser is opened once per session.[m
+[32m+[m[32m- Uses `expect()` auto-wait, no `sleep()`.[m
+ [m
+ ---[m
+ [m
+[31m-## 2. Setup (from a new machine until runnable)[m
+[32m+[m[32m## 2. Setup[m
+ [m
+[31m-### Prerequisites[m
+[31m-- **Python 3.10+** – https://www.python.org/downloads/ (Windows: tick *"Add python.exe to PATH"* during install)[m
+[31m-- **Git** – https://git-scm.com/downloads[m
+[32m+[m[32mNeed **Python 3.10+** and **Git**.[m
+ [m
+[31m-Check:[m
+ ```bash[m
+ python --version[m
+ git --version[m
+ ```[m
+ [m
+[31m-### Steps[m
+[31m-[m
+[31m-**1) Clone the repository**[m
+[32m+[m[32m**1) Clone**[m
+ ```bash[m
+ git clone <this-repo-url>[m
+[31m-cd todomvc-playwright-pytest[m
+[32m+[m[32mcd todomvc-automate[m
+ ```[m
+ [m
+[31m-**2) Create and activate a virtual environment**[m
+[32m+[m[32m**2) Create virtual environment**[m
+ [m
+[31m-Windows (PowerShell):[m
+[32m+[m[32mWindows PowerShell:[m
+ ```powershell[m
+ python -m venv .venv[m
+ .venv\Scripts\Activate.ps1[m
+ ```[m
+[31m-> If PowerShell blocks the script, run once: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`[m
+[32m+[m[32m> If PowerShell blocks the script: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`[m
+[32m+[m
+[32m+[m[32mWindows CMD:[m
+[32m+[m[32m```bat[m
+[32m+[m[32mpython -m venv .venv[m
+[32m+[m[32m.venv\Scripts\activate.bat[m
+[32m+[m[32m```[m
+[32m+[m
+[32m+[m[32mWindows Git Bash:[m
+[32m+[m[32m```bash[m
+[32m+[m[32mpython -m venv .venv[m
+[32m+[m[32msource .venv/Scripts/activate[m
+[32m+[m[32m```[m
+ [m
+ macOS / Linux:[m
+ ```bash[m
+[36m@@ -88,97 +92,81 @@[m [mpython3 -m venv .venv[m
+ source .venv/bin/activate[m
+ ```[m
+ [m
+[31m-**3) Install Python libraries**[m
+[32m+[m[32m**3) Install libraries**[m
+ ```bash[m
+ pip install -r requirements.txt[m
+ ```[m
+ [m
+[31m-| Library | Used for |[m
+[31m-|---|---|[m
+[31m-| `playwright` | Browser automation |[m
+[31m-| `pytest` | Test runner, fixtures, markers, parametrize |[m
+[31m-| `pytest-html` | HTML test report |[m
+[31m-[m
+[31m-**4) Install browsers for Playwright**[m
+[32m+[m[32m**4) Install browser**[m
+ ```bash[m
+[31m-python -m playwright install[m
+[32m+[m[32mpython -m playwright install chromium[m
+ ```[m
+[31m-> Linux only: if browsers fail to start, run `python -m playwright install --with-deps`[m
+[32m+[m[32m> Linux: if the browser does not start, use `python -m playwright install --with-deps chromium`[m
+ [m
+[31m-**5) Run the tests**[m
+[32m+[m[32m**5) Run**[m
+ ```bash[m
+ pytest[m
+ ```[m
+[31m-You should see `36 passed`.[m
+[32m+[m[32mExpected: `48 passed` (42 test cases, 6 extra runs from parametrized TC-03 / TC-05 / TC-34)[m
+ [m
+[31m-> ⚠️ Please do **not** install the `pytest-playwright` plugin in the same environment. This project has its own browser fixtures, and that plugin uses the same option names (`--headed`, `--slowmo`), so pytest will report an option conflict.[m
+[32m+[m[32m> Don't install `pytest-playwright` in the same venv. It uses the same options (`--headed`, `--slowmo`) and pytest will error.[m
+ [m
+ ---[m
+ [m
+[31m-## 3. How to run[m
+[32m+[m[32m## 3. Commands[m
+ [m
+ | Goal | Command |[m
+ |---|---|[m
+[31m-| Run all tests (headless, Chromium) | `pytest` |[m
+[31m-| **Show the browser window** (headed) | `pytest --headed` |[m
+[31m-| Show the browser + slow down each step (500 ms) | `pytest --headed --slowmo 500` |[m
+[31m-| Run on Firefox / WebKit | `pytest --browser-name firefox` / `pytest --browser-name webkit` |[m
+[31m-| Smoke tests only | `pytest -m smoke` |[m
+[32m+[m[32m| All tests | `pytest` |[m
+[32m+[m[32m| Show browser | `pytest --headed` |[m
+[32m+[m[32m| Show browser + slow (500 ms) | `pytest --headed --slowmo 500` |[m
+[32m+[m[32m| Firefox / WebKit | `pytest --browser-name firefox` / `pytest --browser-name webkit` |[m
+[32m+[m[32m| Smoke only | `pytest -m smoke` |[m
+[32m+[m[32m| Negative only | `pytest -m negative` |[m
+ | One file | `pytest tests/test_filters.py` |[m
+ | One test | `pytest -k test_tc15` |[m
+[31m-| Generate HTML report | `pytest --html=reports/report.html --self-contained-html` |[m
+[32m+[m[32m| HTML report | `pytest --html=reports/report.html --self-contained-html` |[m
+ [m
+[31m-Options can also be set with **environment variables** (useful in CI):[m
+[32m+[m[32mEnv vars:[m
+ [m
+[31m-| Variable | Default | Example |[m
+[31m-|---|---|---|[m
+[31m-| `BASE_URL` | `https://demo.playwright.dev/todomvc/#/` | `https://todomvc.com/examples/react/dist/` |[m
+[31m-| `BROWSER` | `chromium` | `firefox`, `webkit` |[m
+[31m-| `HEADED` | `false` | `true` |[m
+[31m-| `SLOW_MO` | `0` | `300` |[m
+[31m-| `DEFAULT_TIMEOUT_MS` | `10000` | `15000` |[m
+[32m+[m[32m| Variable | Default |[m
+[32m+[m[32m|---|---|[m
+[32m+[m[32m| `BASE_URL` | `https://demo.playwright.dev/todomvc/#/` |[m
+[32m+[m[32m| `BROWSER` | `chromium` |[m
+[32m+[m[32m| `HEADED` | `false` |[m
+[32m+[m[32m| `SLOW_MO` | `0` |[m
+[32m+[m[32m| `DEFAULT_TIMEOUT_MS` | `10000` |[m
+ [m
+[31m-Windows PowerShell example:[m
+ ```powershell[m
+[31m-$env:HEADED="true"; pytest[m
+[31m-```[m
+[31m-macOS / Linux example:[m
+[31m-```bash[m
+[31m-HEADED=true pytest[m
+[32m+[m[32m$env:HEADED="true"; pytest      # PowerShell[m
+ ```[m
+[31m-[m
+[31m-### Run all 3 browsers one by one[m
+ ```bash[m
+[31m-pytest --browser-name chromium[m
+[31m-pytest --browser-name firefox[m
+[31m-pytest --browser-name webkit[m
+[32m+[m[32mHEADED=true pytest              # macOS / Linux / Git Bash[m
+ ```[m
+ [m
+ ---[m
+ [m
+ ## 4. Reports[m
+ [m
+[31m-- HTML report: `reports/report.html` (open in any browser)[m
+[31m-- Failed test screenshots: `reports/screenshots/<test-name>.png` – also embedded in the HTML report[m
+[32m+[m[32m- `reports/report.html`[m
+[32m+[m[32m- `reports/screenshots/<test-name>.png` (also inside the HTML report)[m
+ [m
+ ---[m
+ [m
+[31m-## 5. CI (GitHub Actions)[m
+[32m+[m[32m## 5. CI[m
+ [m
+[31m-`.github/workflows/tests.yml` runs on every push / pull request (and manually via *Run workflow*):[m
+[31m-- runs the suite on **chromium, firefox and webkit** in parallel (matrix)[m
+[31m-- uploads the HTML report + screenshots as **artifacts** (Actions tab → workflow run → *Artifacts*)[m
+[32m+[m[32m`.github/workflows/tests.yml` runs on push / pull request / manual run, on chromium, firefox and webkit. Report and screenshots are uploaded as artifacts.[m
+ [m
+ ---[m
+ [m
+[31m-## 6. Adding a new test[m
+[32m+[m[32m## 6. Add a new test[m
+ [m
+[31m-1. If you need a new UI action, add a method to `pages/todo_page.py`.[m
+[31m-2. Put any new test data in `utils/test_data.py`.[m
+[31m-3. Create `tests/test_<feature>.py`, use the `todo_page` fixture, and add the test to `TEST_CASES.md`.[m
+[32m+[m[32m1. New action → `pages/todo_page.py`[m
+[32m+[m[32m2. New data → `utils/test_data.py`[m
+[32m+[m[32m3. New test → `tests/test_<feature>.py` and add a row in `TEST_CASES.md`[m
+ [m
+ ```python[m
+[31m-def test_tc28_example(todo_page):[m
+[31m-    todo_page.add_todo("New task")[m
+[31m-    todo_page.expect_todos(["New task"])[m
+[32m+[m[32mdef test_tcXX_example(todo_page):[m
+[32m+[m[32m    todo_page.add_todo("ซื้อXXX")[m
+[32m+[m[32m    todo_page.expect_todos(["ซื้อXXX"])[m
+ ```[m
+[1mdiff --git a/TEST_CASES.md b/TEST_CASES.md[m
+[1mindex 59a904e..c0e7ed3 100644[m
+[1m--- a/TEST_CASES.md[m
+[1m+++ b/TEST_CASES.md[m
+[36m@@ -1,15 +1,15 @@[m
+ # Automation Test Cases – TodoMVC[m
+ [m
+ Target: https://demo.playwright.dev/todomvc/#/[m
+[31m-Every test starts with a **fresh browser context** (empty list), so tests are independent and can run in any order.[m
+[32m+[m[32mEach test starts with an empty list (new browser context).[m
+ [m
+ | ID | Feature | Scenario | Steps | Expected Result | Priority | Marker | Test function |[m
+ |---|---|---|---|---|---|---|---|[m
+[31m-| TC-01 | Add | Add one todo | Type "Buy groceries" → Enter | Todo shown, input cleared, "1 item left" | High | smoke | `test_tc01_add_single_todo` |[m
+[32m+[m[32m| TC-01 | Add | Add one todo | Type "ซื้อนม" → Enter | Todo shown, input cleared, "1 item left" | High | smoke | `test_tc01_add_single_todo` |[m
+ | TC-02 | Add | Add several todos | Add 3 todos | Shown in the same order, "3 items left" | High | smoke | `test_tc02_add_multiple_todos_keeps_order` |[m
+ | TC-03 | Add | Blank input | Enter with "" / "   " | Nothing added | High | | `test_tc03_blank_todo_is_not_added` |[m
+[31m-| TC-04 | Add | Trim spaces | Add "   Pay bill   " | Saved as "Pay bill" | Medium | | `test_tc04_text_is_trimmed` |[m
+[31m-| TC-05 | Add | Special characters | Add Thai, emoji, accents, symbols | Displayed exactly as typed | Medium | | `test_tc05_special_characters` |[m
+[32m+[m[32m| TC-04 | Add | Trim spaces | Add "   จ่ายค่าเน็ต   " | Saved as "จ่ายค่าเน็ต" | Medium | | `test_tc04_text_is_trimmed` |[m
+[32m+[m[32m| TC-05 | Add | Special characters | Add Thai, emoji, accents, symbols, numbers | Displayed exactly as typed | Medium | | `test_tc05_special_characters` |[m
+ | TC-06 | Add | Long text | Add 255 chars | Saved in full | Low | | `test_tc06_long_text` |[m
+ | TC-07 | Add / Security | HTML / script input | Add `<img src=x onerror=alert('xss')>` | Shown as text, no `<img>` rendered, no alert | High | | `test_tc07_html_is_not_executed` |[m
+ | TC-08 | Layout | Empty state | Open app, then add 1 todo | Footer hidden when empty, visible after adding | Medium | | `test_tc08_main_and_footer_hidden_when_no_todos` |[m
+[36m@@ -20,7 +20,7 @@[m [mEvery test starts with a **fresh browser context** (empty list), so tests are in[m
+ | TC-13 | Complete | Toggle-all checkbox state | Complete all one by one, then untick one | Checked only when all completed | Medium | | `test_tc13_toggle_all_state_follows_items` |[m
+ | TC-14 | Edit | Enter edit mode | Double-click a todo | Edit box visible and focused | High | | `test_tc14_double_click_opens_edit_mode` |[m
+ | TC-15 | Edit | Save edit | Double-click → new text → Enter | New text saved, other todos unchanged | High | smoke | `test_tc15_edit_and_save_with_enter` |[m
+[31m-| TC-16 | Edit | Trim on edit | Edit to "   Buy fruits   " | Saved as "Buy fruits" | Medium | | `test_tc16_edit_text_is_trimmed` |[m
+[32m+[m[32m| TC-16 | Edit | Trim on edit | Edit to "   ซื้อผลไม้   " | Saved as "ซื้อผลไม้" | Medium | | `test_tc16_edit

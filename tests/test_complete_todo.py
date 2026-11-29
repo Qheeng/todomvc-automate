@@ -14,7 +14,7 @@ def todos(todo_page):
 
 @pytest.mark.smoke
 def test_tc09_complete_todo(todos):
-    """TC-09: Tick a todo -> marked completed, counter decreases."""
+    """TC-09: Complete a todo."""
     todos.complete(0)
 
     todos.expect_completed(0)
@@ -23,7 +23,7 @@ def test_tc09_complete_todo(todos):
 
 
 def test_tc10_uncomplete_todo(todos):
-    """TC-10: Untick a completed todo -> active again, counter restored."""
+    """TC-10: Un-complete a todo."""
     todos.complete(0)
     todos.uncomplete(0)
 
@@ -32,7 +32,7 @@ def test_tc10_uncomplete_todo(todos):
 
 
 def test_tc11_toggle_all_completes_all(todos):
-    """TC-11: 'Toggle all' marks every todo as completed."""
+    """TC-11: Toggle all."""
     todos.toggle_all()
 
     for i in range(len(DEFAULT_TODOS)):
@@ -41,7 +41,7 @@ def test_tc11_toggle_all_completes_all(todos):
 
 
 def test_tc12_toggle_all_twice_reactivates_all(todos):
-    """TC-12: Clicking 'Toggle all' again marks every todo as active."""
+    """TC-12: Toggle all twice."""
     todos.toggle_all()
     todos.toggle_all()
 
@@ -51,7 +51,7 @@ def test_tc12_toggle_all_twice_reactivates_all(todos):
 
 
 def test_tc13_toggle_all_state_follows_items(todos):
-    """TC-13: 'Toggle all' checkbox is checked only when all todos are completed."""
+    """TC-13: Toggle-all checkbox state."""
     for i in range(len(DEFAULT_TODOS)):
         todos.complete(i)
     expect(todos.toggle_all_checkbox).to_be_checked()

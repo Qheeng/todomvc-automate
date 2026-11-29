@@ -8,17 +8,17 @@ pytestmark = pytest.mark.regression
 
 @pytest.mark.smoke
 def test_tc01_add_single_todo(todo_page):
-    """TC-01: Add one todo -> shown in list, input cleared, counter = 1."""
-    todo_page.add_todo("Buy groceries")
+    """TC-01: Add one todo."""
+    todo_page.add_todo("ทำการ test")
 
-    todo_page.expect_todos(["Buy groceries"])
+    todo_page.expect_todos(["ทำการ test"])
     expect(todo_page.new_todo_input).to_have_value("")
     todo_page.expect_items_left(1)
 
 
 @pytest.mark.smoke
 def test_tc02_add_multiple_todos_keeps_order(todo_page):
-    """TC-02: Add several todos -> shown in the same order they were added."""
+    """TC-02: Add several todos, order is kept."""
     todo_page.add_todos(DEFAULT_TODOS)
 
     todo_page.expect_todos(DEFAULT_TODOS)
@@ -27,36 +27,36 @@ def test_tc02_add_multiple_todos_keeps_order(todo_page):
 
 @pytest.mark.parametrize("blank", ["", "   "], ids=["empty", "spaces_only"])
 def test_tc03_blank_todo_is_not_added(todo_page, blank):
-    """TC-03: Empty / spaces-only text is ignored."""
+    """TC-03: Blank text is ignored."""
     todo_page.add_todo(blank)
 
     todo_page.expect_todos([])
 
 
 def test_tc04_text_is_trimmed(todo_page):
-    """TC-04: Leading and trailing spaces are removed."""
-    todo_page.add_todo("   Pay bill   ")
+    """TC-04: Text is trimmed."""
+    todo_page.add_todo("   จ่ายค่าเน็ต   ")
 
-    todo_page.expect_todos(["Pay bill"])
+    todo_page.expect_todos(["จ่ายค่าเน็ต"])
 
 
 @pytest.mark.parametrize("text", SPECIAL_TEXTS)
 def test_tc05_special_characters(todo_page, text):
-    """TC-05: Thai, emoji, accents and symbols are displayed exactly as typed."""
+    """TC-05: Special characters are shown as typed."""
     todo_page.add_todo(text)
 
     todo_page.expect_todos([text])
 
 
 def test_tc06_long_text(todo_page):
-    """TC-06: A long todo (255 chars) is saved without being cut."""
+    """TC-06: 255 chars saved in full."""
     todo_page.add_todo(LONG_TEXT)
 
     todo_page.expect_todos([LONG_TEXT])
 
 
 def test_tc07_html_is_not_executed(todo_page, page):
-    """TC-07 (security): HTML/JS input is treated as text, never executed (XSS)."""
+    """TC-07: HTML/script input is not executed."""
     dialogs = []
     page.on("dialog", lambda dialog: (dialogs.append(dialog.message), dialog.dismiss()))
 
@@ -68,8 +68,8 @@ def test_tc07_html_is_not_executed(todo_page, page):
 
 
 def test_tc08_main_and_footer_hidden_when_no_todos(todo_page):
-    """TC-08: With no todos, the list and footer are not shown."""
+    """TC-08: Footer hidden when list is empty."""
     expect(todo_page.footer).to_be_hidden()
 
-    todo_page.add_todo("First todo")
+    todo_page.add_todo("test 1")
     expect(todo_page.footer).to_be_visible()
